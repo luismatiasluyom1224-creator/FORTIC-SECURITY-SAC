@@ -1,0 +1,291 @@
+*, 
+*::before, 
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, 
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f3f3f3;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+#app {
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.view {
+  display: none;
+  width: 100%;
+}
+
+.view.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px 18px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Logo / encabezado */
+.logo-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.logo-bar.compact {
+  margin-bottom: 4px;
+}
+
+.logo-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #f26b1d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.logo-circle.small {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.title-main {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 16px;
+  color: #f26b1d;
+  text-transform: uppercase;
+}
+
+.title-sub {
+  font-size: 13px;
+  color: #555555;
+}
+
+/* Formulario */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-size: 13px;
+  color: #555555;
+}
+
+input {
+  border-radius: 10px;
+  border: 1px solid #dddddd;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #f26b1d;
+  box-shadow: 0 0 0 2px rgba(242, 107, 29, 0.15);
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #f26b1d;
+  color: #ffffff;
+  margin-top: 4px;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.secondary-btn {
+  background: #f0f0f0;
+  color: #444444;
+}
+
+/* Botones adicionales */
+.primary-btn {
+  background: #f26b1d;
+  color: #ffffff;
+}
+
+.primary-outline-btn {
+  background: #ffffff;
+  color: #f26b1d;
+  border: 1px solid #f26b1d;
+}
+
+.danger-btn {
+  background: #d0342c;
+  color: #ffffff;
+}
+
+/* Contenedor acciones asistencia */
+.attendance-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Mensajes */
+.error-msg {
+  min-height: 18px;
+  font-size: 12px;
+  color: #d0342c;
+}
+
+.info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-label {
+  font-size: 12px;
+  color: #777777;
+}
+
+.info-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #222222;
+}
+
+.info-value.small-text {
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.status-badge {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #fff7e8;
+  color: #9a5a0d;
+}
+
+/* Estado confirmado */
+.status-badge.success {
+  background: #e6f7ea;
+  color: #1b7c3b;
+}
+
+/* Admin */
+.admin-list-header {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.admin-empty {
+  font-size: 13px;
+  color: #777777;
+}
+
+.admin-table-wrapper {
+  max-height: 260px;
+  overflow-y: auto;
+  border-radius: 10px;
+  border: 1px solid #eeeeee;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 8px 6px;
+  text-align: left;
+}
+
+.admin-table th {
+  background: #fafafa;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.admin-table tr:nth-child(even) td {
+  background: #fcfcfc;
+}
+
+.admin-table a {
+  color: #f26b1d;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.admin-table a:hover {
+  text-decoration: underline;
+}
+
+/* Acciones admin */
+.admin-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.clear-info {
+  font-size: 11px;
+  color: #777777;
+}
+
+/* Responsive fino */
+@media (min-width: 480px) {
+  .card {
+    padding: 22px 20px;
+  }
+}

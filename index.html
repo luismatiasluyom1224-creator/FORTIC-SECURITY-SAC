@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>FORTIC SECURITY - Asistencia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Vista Login -->
+    <div id="login-view" class="view active">
+      <div class="card">
+        <div class="logo-bar">
+          <div class="logo-circle">F</div>
+          <div class="logo-text">
+            <span class="title-main">FORTIC SECURITY</span>
+            <span class="title-sub">Control de asistencia</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Usuario</label>
+          <input id="username" type="text" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" inputmode="numeric" />
+        </div>
+
+        <button id="login-btn">Ingresar</button>
+        <div id="login-error" class="error-msg"></div>
+      </div>
+    </div>
+
+    <!-- Vista Asistencia -->
+    <div id="attendance-view" class="view">
+      <div class="card">
+        <div class="logo-bar compact">
+          <div class="logo-circle small">F</div>
+          <div class="logo-text">
+            <span class="title-main">FORTIC SECURITY</span>
+            <span class="title-sub">Registro de asistencia</span>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-label">Nombre</div>
+          <div id="att-name" class="info-value"></div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-label">Tipo de marca</div>
+          <div id="att-type" class="info-value"></div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-label">Hora</div>
+          <div id="att-time" class="info-value"></div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-label">Ubicación</div>
+          <div id="att-location" class="info-value small-text"></div>
+        </div>
+
+        <div id="status-badge" class="status-badge">Elige si marcar ENTRADA o SALIDA.</div>
+
+        <div class="attendance-actions">
+          <button id="entrada-btn" class="primary-btn">Marcar ENTRADA</button>
+          <button id="salida-btn" class="primary-outline-btn">Marcar SALIDA</button>
+        </div>
+
+        <button id="logout-btn" class="secondary-btn">Salir</button>
+      </div>
+    </div>
+
+    <!-- Vista Administrador -->
+    <div id="admin-view" class="view">
+      <div class="card">
+        <div class="logo-bar compact">
+          <div class="logo-circle small">F</div>
+          <div class="logo-text">
+            <span class="title-main">FORTIC SECURITY</span>
+            <span class="title-sub">Panel de administrador</span>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-label">Administrador</div>
+          <div class="info-value">LUIS ALBERTO</div>
+        </div>
+
+        <div class="admin-list-header">Registros de asistencia</div>
+        <div id="admin-empty" class="admin-empty">Aún no hay asistencias registradas.</div>
+        <div id="admin-table-wrapper" class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Tipo</th>
+                <th>Fecha y hora</th>
+                <th>Ubicación</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body">
+              <!-- Filas dinámicas -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button id="clear-history-btn" class="danger-btn">Borrar registros (cada 24 h)</button>
+          <div id="clear-info" class="clear-info"></div>
+        </div>
+
+        <button id="admin-logout-btn" class="secondary-btn">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
